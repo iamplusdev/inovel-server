@@ -29,13 +29,26 @@ function syncNarrow() {
   if (!isNarrow.value) drawerOpen.value = false;
 }
 
-const navItems = [
-  { path: "/", label: "书库", name: "library", icon: "library" },
-  { path: "/import", label: "导入", name: "import", icon: "import" },
-  { path: "/maintenance", label: "维护", name: "maintenance", icon: "check" },
-  { path: "/stats", label: "统计", name: "stats", icon: "stats" },
-  { path: "/access", label: "接入", name: "access", icon: "api" },
-  { path: "/settings", label: "设置", name: "settings", icon: "settings" },
+const navGroupsList = [
+  {
+    label: "书库",
+    items: [
+      { path: "/", label: "书库", name: "library", icon: "library" },
+      { path: "/import", label: "导入", name: "import", icon: "import" },
+      { path: "/stats", label: "统计", name: "stats", icon: "stats" },
+    ],
+  },
+  {
+    label: "管理",
+    items: [
+      { path: "/maintenance", label: "维护", name: "maintenance", icon: "check" },
+      { path: "/access", label: "接入", name: "access", icon: "api" },
+    ],
+  },
+  {
+    label: "系统",
+    items: [{ path: "/settings", label: "设置", name: "settings", icon: "settings" }],
+  },
 ];
 
 /** 分组壳内的子路由归属到一级导航 */
@@ -93,7 +106,7 @@ const themeLabel = computed(() => {
 <template>
   <el-container class="admin-wrap">
     <!-- 桌面侧栏 -->
-    <el-aside v-if="!isNarrow" width="240px" class="side">
+    <el-aside v-if="!isNarrow" width="248px" class="side">
       <div class="brand">
         <img src="/logo.png" alt="爱小说" class="brand-logo" />
         <div class="brand-text">
@@ -103,17 +116,20 @@ const themeLabel = computed(() => {
       </div>
 
       <nav class="side-nav" aria-label="主导航">
-        <button
-          v-for="item in navItems"
-          :key="item.name"
-          type="button"
-          class="nav-item"
-          :class="{ 'is-active': activeName === item.name }"
-          @click="onMenuSelect(item.name)"
-        >
-          <AppIcon :name="item.icon" :size="18" />
-          <span>{{ item.label }}</span>
-        </button>
+        <template v-for="group in navGroupsList" :key="group.label">
+          <p class="nav-group-label">{{ group.label }}</p>
+          <button
+            v-for="item in group.items"
+            :key="item.name"
+            type="button"
+            class="nav-item"
+            :class="{ 'is-active': activeName === item.name }"
+            @click="onMenuSelect(item.name)"
+          >
+            <AppIcon :name="item.icon" :size="18" />
+            <span>{{ item.label }}</span>
+          </button>
+        </template>
       </nav>
 
       <div class="side-foot">
@@ -171,17 +187,20 @@ const themeLabel = computed(() => {
           </div>
         </div>
         <nav class="side-nav" aria-label="主导航">
-          <button
-            v-for="item in navItems"
-            :key="item.name"
-            type="button"
-            class="nav-item"
-            :class="{ 'is-active': activeName === item.name }"
-            @click="onMenuSelect(item.name)"
-          >
-            <AppIcon :name="item.icon" :size="18" />
-            <span>{{ item.label }}</span>
-          </button>
+          <template v-for="group in navGroupsList" :key="group.label">
+            <p class="nav-group-label">{{ group.label }}</p>
+            <button
+              v-for="item in group.items"
+              :key="item.name"
+              type="button"
+              class="nav-item"
+              :class="{ 'is-active': activeName === item.name }"
+              @click="onMenuSelect(item.name)"
+            >
+              <AppIcon :name="item.icon" :size="18" />
+              <span>{{ item.label }}</span>
+            </button>
+          </template>
         </nav>
         <div class="side-foot">
           <div class="user-chip">
@@ -212,20 +231,20 @@ const themeLabel = computed(() => {
   display: flex;
   flex-direction: column;
   padding: var(--space-3) 0;
-  width: 240px;
+  width: 248px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: var(--space-2) var(--space-4) var(--space-4);
+  gap: 11px;
+  padding: var(--space-2) var(--space-4) var(--space-3);
 }
 
 /* 品牌 logo 图（public/logo.png） */
 .brand-logo {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
   object-fit: contain;
   flex-shrink: 0;
@@ -240,16 +259,31 @@ const themeLabel = computed(() => {
 
 .brand-text strong {
   display: block;
-  font-size: var(--text-base);
-  letter-spacing: 0.02em;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
 
 .side-nav {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   flex: 1;
+  overflow-y: auto;
+}
+
+.nav-group-label {
+  margin: 14px 0 6px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-3);
+}
+
+.nav-group-label:first-child {
+  margin-top: 4px;
 }
 
 .nav-item {
@@ -257,7 +291,8 @@ const themeLabel = computed(() => {
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 10px 12px;
+  height: 42px;
+  padding: 0 12px;
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
@@ -268,7 +303,8 @@ const themeLabel = computed(() => {
   text-align: left;
   transition:
     background var(--duration) ease,
-    color var(--duration) ease;
+    color var(--duration) ease,
+    box-shadow var(--duration) ease;
 }
 
 .nav-item:hover {
@@ -277,9 +313,10 @@ const themeLabel = computed(() => {
 }
 
 .nav-item.is-active {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
   font-weight: 600;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
 }
 
 .side-foot {
@@ -323,11 +360,12 @@ const themeLabel = computed(() => {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: var(--text-xs);
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -396,7 +434,7 @@ const themeLabel = computed(() => {
 }
 
 .main {
-  padding: var(--space-5);
+  padding: 28px 32px;
   overflow: auto;
   overflow-x: hidden;
   min-width: 0;

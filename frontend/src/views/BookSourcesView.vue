@@ -288,7 +288,10 @@ const asItem = (row: unknown): BookSourceItem => row as BookSourceItem;
 <template>
   <div class="page sources-page">
     <header v-if="!embedded" class="page-header">
-      <h1 class="page-title">书源管理</h1>
+      <h1 class="page-title">
+        <span class="title-icon"><AppIcon name="api" :size="24" /></span>
+        书源管理
+      </h1>
     </header>
 
     <!-- 手机 Legado 网络导入 -->

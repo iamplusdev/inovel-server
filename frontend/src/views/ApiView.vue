@@ -103,7 +103,10 @@ onMounted(async () => {
 <template>
   <div class="page api-page">
     <header v-if="!embedded" class="page-header">
-      <h1 class="page-title">API / 书源</h1>
+      <h1 class="page-title">
+        <span class="title-icon"><AppIcon name="api" :size="24" /></span>
+        API / 书源
+      </h1>
     </header>
 
     <section class="page-card tabs-card">

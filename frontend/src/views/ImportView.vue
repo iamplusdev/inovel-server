@@ -266,7 +266,10 @@ onUnmounted(() => {
 <template>
   <div class="page import-page">
     <header class="page-header">
-      <h1 class="page-title">导入</h1>
+      <h1 class="page-title">
+        <span class="title-icon"><AppIcon name="import" :size="24" /></span>
+        导入
+      </h1>
       <div class="page-actions">
         <button type="button" class="primary-btn" :disabled="starting || !!blockedBy" @click="onStart">
           <AppIcon name="play" :size="14" />

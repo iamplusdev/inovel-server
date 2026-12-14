@@ -304,7 +304,10 @@ onBeforeUnmount(() => {
 <template>
   <div ref="pageRef" class="page settings-page">
     <header class="page-header">
-      <h1 class="page-title">设置</h1>
+      <h1 class="page-title">
+        <span class="title-icon"><AppIcon name="settings" :size="24" /></span>
+        设置
+      </h1>
     </header>
 
     <nav class="settings-nav" aria-label="设置分区">

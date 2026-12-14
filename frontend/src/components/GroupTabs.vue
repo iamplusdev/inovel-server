@@ -33,14 +33,14 @@ const emit = defineEmits<{ (e: "select", name: string): void }>();
   align-self: flex-start;
   padding: 4px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
 }
 
 .group-tab {
-  padding: 6px 14px;
+  padding: 7px 18px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--color-text-2);
   font-family: inherit;
@@ -48,17 +48,18 @@ const emit = defineEmits<{ (e: "select", name: string): void }>();
   cursor: pointer;
   transition:
     background var(--duration) ease,
-    color var(--duration) ease;
+    color var(--duration) ease,
+    box-shadow var(--duration) ease;
 }
 
 .group-tab:hover {
-  background: var(--color-surface-2);
   color: var(--color-text);
 }
 
 .group-tab.is-active {
-  background: var(--color-accent-soft);
+  background: var(--color-surface);
   color: var(--color-accent);
   font-weight: 600;
+  box-shadow: var(--shadow-sm);
 }
 </style>

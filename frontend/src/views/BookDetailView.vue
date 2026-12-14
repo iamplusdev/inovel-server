@@ -247,7 +247,10 @@ watch(bookId, () => void load());
           <AppIcon name="back" :size="18" />
           <span>书库</span>
         </button>
-        <h1 class="page-title">{{ form.title || "书籍详情" }}</h1>
+        <h1 class="page-title">
+          <span class="title-icon"><AppIcon name="book" :size="24" /></span>
+          {{ form.title || "书籍详情" }}
+        </h1>
       </div>
       <div class="page-actions">
         <button type="button" class="ghost-btn" @click="openReader">

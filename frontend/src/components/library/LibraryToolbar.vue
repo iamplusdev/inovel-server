@@ -101,11 +101,11 @@ function inputValue(e: Event): string {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 12px;
-  min-width: 220px;
+  height: 38px;
+  padding: 0 14px;
+  min-width: 240px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: var(--color-surface);
   color: var(--color-text-3);
 }
@@ -132,10 +132,10 @@ function inputValue(e: Event): string {
 }
 
 .sort-select {
-  height: 36px;
-  padding: 0 10px;
+  height: 38px;
+  padding: 0 14px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -147,7 +147,7 @@ function inputValue(e: Event): string {
   display: inline-flex;
   padding: 3px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: var(--color-surface-2);
   gap: 2px;
 }
@@ -156,10 +156,10 @@ function inputValue(e: Event): string {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 28px;
+  width: 32px;
+  height: 30px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--color-text-3);
   cursor: pointer;

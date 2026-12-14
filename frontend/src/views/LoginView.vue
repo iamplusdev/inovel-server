@@ -149,7 +149,6 @@ function enterApp() {
 <template>
   <div class="login-page">
     <div class="login-bg" aria-hidden="true" />
-    <div class="login-veil" aria-hidden="true" />
     <el-card class="login-card" shadow="never">
       <div class="brand">
         <span class="brand-mark">爱</span>
@@ -282,52 +281,45 @@ function enterApp() {
   min-height: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 24px 8vw 24px 24px;
+  justify-content: center;
+  padding: 24px;
   overflow: hidden;
+  background: var(--color-bg);
 }
 
 .login-bg {
   position: absolute;
   inset: 0;
-  background: url("/bg_login.jpg") center / cover no-repeat;
-  transform: scale(1.02);
-}
-
-.login-veil {
-  display: none;
+  background:
+    radial-gradient(560px 420px at 18% 12%, rgba(2, 132, 199, 0.14), transparent 70%),
+    radial-gradient(520px 400px at 84% 88%, rgba(14, 165, 233, 0.12), transparent 72%);
 }
 
 .login-card {
   position: relative;
   z-index: 1;
-  width: 400px;
+  width: 404px;
   max-width: 100%;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(93, 99, 105, 0.82);
-  backdrop-filter: blur(18px) saturate(1.1);
-  -webkit-backdrop-filter: blur(18px) saturate(1.1);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.32),
-    0 2px 8px rgba(0, 0, 0, 0.14);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
   padding: 8px 4px 4px;
-  color: #f2f4f6;
+  color: var(--color-text);
 }
 
 .login-card :deep(.el-card__body) {
-  padding: 22px 26px 20px;
+  padding: 26px 28px 22px;
 }
 
 .login-card .brand h1 {
-  color: #f7f8fa;
+  color: var(--color-text);
 }
 
 .login-card :deep(.el-form .el-form-item__label),
 .login-card :deep(.el-form-item__label),
 .login-card :deep(label.el-form-item__label) {
-  color: #ffffff !important;
-  opacity: 0.95;
+  color: var(--color-text-2) !important;
   font-weight: 600;
   font-size: 13px;
   line-height: 1.4;
@@ -335,40 +327,16 @@ function enterApp() {
 
 .login-card .brand .subtitle,
 .login-card .hint {
-  color: rgba(242, 244, 246, 0.68);
-}
-
-.login-card :deep(.el-input__wrapper) {
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
-  border-radius: var(--radius-sm);
-}
-
-.login-card :deep(.el-input__wrapper:hover) {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.32) inset;
-}
-
-.login-card :deep(.el-input__wrapper.is-focus) {
-  box-shadow:
-    0 0 0 1px rgba(107, 138, 253, 0.9) inset,
-    0 0 0 3px rgba(107, 138, 253, 0.28);
-}
-
-.login-card :deep(.el-input__inner) {
-  color: #fff;
-}
-
-.login-card :deep(.el-input__inner::placeholder) {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-text-3);
 }
 
 .login-card :deep(.el-button.is-link) {
-  color: #a8bfff;
+  color: var(--color-accent);
   font-weight: 500;
 }
 
 .login-card :deep(.el-button.is-link:hover) {
-  color: #d0dcff;
+  color: var(--color-accent-hover);
 }
 
 .brand {
@@ -391,17 +359,17 @@ function enterApp() {
 }
 
 .brand-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--color-accent);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 20px;
-  box-shadow: 0 6px 16px rgba(107, 138, 253, 0.35);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
 }
 
 .login-card :deep(.el-form-item) {
@@ -410,17 +378,18 @@ function enterApp() {
 
 .block-btn {
   width: 100%;
-  height: 40px;
+  height: 44px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-accent);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   font-family: inherit;
-  margin-top: 4px;
+  margin-top: 6px;
   cursor: pointer;
-  transition: background var(--duration) ease;
+  transition: background var(--duration) ease, box-shadow var(--duration) ease;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.24);
 }
 
 .block-btn:hover:not(:disabled) {
@@ -444,9 +413,9 @@ function enterApp() {
 }
 
 .recovery-box {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1.5px dashed rgba(255, 255, 255, 0.45);
-  border-radius: 10px;
+  background: var(--color-surface-2);
+  border: 1.5px dashed var(--color-accent);
+  border-radius: var(--radius-md);
   padding: 18px;
   text-align: center;
   font-size: 18px;
@@ -454,7 +423,7 @@ function enterApp() {
   letter-spacing: 1px;
   word-break: break-all;
   margin: 8px 0 14px;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .row-btns {
@@ -470,8 +439,8 @@ function enterApp() {
 
 .login-card code {
   font-family: var(--font-mono);
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.88);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
   padding: 1px 6px;
   border-radius: 4px;
   font-size: 11px;

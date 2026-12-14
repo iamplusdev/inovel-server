@@ -98,7 +98,10 @@ onMounted(load);
   <div v-loading="loading" class="page stats-page">
     <header class="page-header">
       <div>
-        <h1 class="page-title">阅读统计</h1>
+        <h1 class="page-title">
+          <span class="title-icon"><AppIcon name="stats" :size="24" /></span>
+          阅读统计
+        </h1>
         <p class="muted-xs stats-subtitle">按每本书最近一次阅读进度估算，不含逐日阅读时长</p>
       </div>
       <div class="page-actions">

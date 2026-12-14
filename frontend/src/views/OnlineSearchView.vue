@@ -142,7 +142,10 @@ onMounted(() => {
   <div class="page online-page">
     <header class="page-header">
       <div>
-        <h1 class="page-title">在线搜索</h1>
+        <h1 class="page-title">
+          <span class="title-icon"><AppIcon name="search" :size="24" /></span>
+          在线搜索
+        </h1>
         <p class="page-subtitle">用已导入的 Legado 书源检索，可直接阅读或加入书库</p>
       </div>
       <div class="search-box">

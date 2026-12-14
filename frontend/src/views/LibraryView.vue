@@ -11,6 +11,7 @@ import type { PullAllProgressResult } from "@/api/admin";
 import { startBatchScrape } from "@/api/progress";
 import type { BookListItem } from "@/api/types";
 import BookCard from "@/components/BookCard.vue";
+import AppIcon from "@/components/AppIcon.vue";
 import BaseEmpty from "@/components/BaseEmpty.vue";
 import GroupTabs from "@/components/GroupTabs.vue";
 import LibraryBatchEditDialog from "@/components/library/LibraryBatchEditDialog.vue";
@@ -509,7 +510,10 @@ function onResize() {
   <div class="page library-page">
     <header class="page-header">
       <div class="title-row">
-        <h1 class="page-title">书库</h1>
+        <h1 class="page-title">
+          <span class="title-icon"><AppIcon name="library" :size="24" /></span>
+          书库
+        </h1>
         <span class="count-pill">{{ lib.total }} 本</span>
       </div>
       <LibraryToolbar

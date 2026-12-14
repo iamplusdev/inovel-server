@@ -227,7 +227,7 @@ function statusClass(status: string) {
 .book-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   cursor: pointer;
   min-width: 0;
@@ -241,8 +241,9 @@ function statusClass(status: string) {
 
 .book-card:hover,
 .book-card:focus-visible {
-  border-color: var(--color-accent);
+  border-color: rgba(2, 132, 199, 0.4);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
   outline: none;
 }
 
@@ -389,7 +390,7 @@ function statusClass(status: string) {
   font-size: 11px;
   line-height: 1.5;
   color: #fff;
-  background: rgba(76, 111, 255, 0.88);
+  background: rgba(2, 132, 199, 0.88);
   backdrop-filter: blur(6px);
 }
 

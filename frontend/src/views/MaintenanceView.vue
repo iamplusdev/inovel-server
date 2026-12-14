@@ -6,6 +6,7 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import GroupTabs from "@/components/GroupTabs.vue";
+import AppIcon from "@/components/AppIcon.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -27,7 +28,10 @@ function go(name: string) {
   <div class="page group-page">
     <header class="page-header">
       <div>
-        <h1 class="page-title">维护</h1>
+        <h1 class="page-title">
+          <span class="title-icon"><AppIcon name="check" :size="24" /></span>
+          维护
+        </h1>
         <p class="page-subtitle">书库体检与 Legado 书架备份恢复</p>
       </div>
     </header>

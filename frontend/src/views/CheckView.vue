@@ -333,7 +333,10 @@ onUnmounted(() => {
   <div v-loading="acting" class="page check-page">
     <header class="page-header" :class="{ 'is-embedded': embedded }">
       <div class="title-row">
-        <h1 v-if="!embedded" class="page-title">书库体检</h1>
+        <h1 v-if="!embedded" class="page-title">
+          <span class="title-icon"><AppIcon name="check" :size="24" /></span>
+          书库体检
+        </h1>
         <span class="count-pill">{{ summary }}</span>
       </div>
       <div class="page-actions">

@@ -240,7 +240,10 @@ onMounted(() => {
 <template>
   <div class="page shelf-page">
     <header v-if="!embedded" class="page-header">
-      <h1 class="page-title">书架对照 / 备份恢复</h1>
+      <h1 class="page-title">
+        <span class="title-icon"><AppIcon name="refresh" :size="24" /></span>
+        书架对照 / 备份恢复
+      </h1>
       <p class="page-subtitle">
         从 Legado 的 WebDAV 备份恢复书源与书架，并拆成「双端共有 / 仅服务端 / 仅手机在线」三部分。
       </p>
